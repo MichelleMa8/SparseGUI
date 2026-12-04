@@ -1,0 +1,8 @@
+SparseGUI
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software derived from EvoCUA
+(https://github.com/meituan/EvoCUA), copyright the EvoCUA authors, licensed under the
+Apache License, Version 2.0. The derived code is in sparsegui/agent/evocua.py: the agent
+prompt strings are copied verbatim, and the screenshot preprocessing and reply parser are
+adapted from mm_agents/evocua/evocua_agent.py.

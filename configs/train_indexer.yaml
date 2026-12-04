@@ -1,0 +1,32 @@
+# Indexer training defaults (the setting reported in the paper's implementation details).
+# Every key is a command-line option of scripts/train_indexer.py (dashes or underscores);
+# options given on the command line override this file.
+
+model: meituan/EvoCUA-8B-20260105
+resident: configs/resident_evocua_8b.json
+prefill_attn: flash_attention_2   # prefill attention of the frozen backbone
+
+# Indexer
+index_dim: 128                    # d_r; W_q: 128 x 4096, W_k: 128 x 1024 (655,360 parameters)
+
+# data: ~5,000 sampled steps, 1,250 per context bin (10-25k, 25-50k, 50-100k, 100-160k)
+set: train_indexer
+ctx_cap: 160000
+max_new_tokens: 256               # greedy reply of the frozen teacher at each sampled step;
+                                  # every decoding query of the reply is supervised
+
+# optimization: one pass over the trajectories, one trajectory per GPU per update
+lr: 1.0e-3
+betas: [0.9, 0.99]
+weight_decay: 0.01
+warmup_steps: 20                  # linear warm-up, then constant
+grad_clip: 1.0
+rounds_per_step: 1
+buckets: 4                        # checkpoints after 25 / 50 / 75 / 100% of the trajectories
+seed: 20261023
+
+# logging and validation
+budgets: "2048"                   # B for the coverage / recall metrics
+val_trajs: 16
+save_every: 20
+block_elems: 67108864             # float32 elements per teacher / loss block (256 MiB)

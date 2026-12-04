@@ -1,0 +1,40 @@
+# =============================================================================
+# SparseGUI requirements (Python 3.12, CUDA 13 driver)
+# =============================================================================
+# Do NOT run a plain `pip install -r requirements.txt` first: torch must come from
+# the cu130 index, and flash-attn needs torch at build time. Install in this order:
+#
+#   # 1) torch / torchvision from the CUDA 13 index
+#   pip install --index-url https://download.pytorch.org/whl/cu130 \
+#       torch==2.9.1+cu130 torchvision==0.24.1+cu130
+#
+#   # 2) everything below
+#   pip install -r requirements.txt
+#
+#   # 3) flash-attn: the official prebuilt wheel (cu13, torch 2.9, cp312, cxx11abi)
+#   pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3.post1/flash_attn-2.8.3%2Bcu13torch2.9cxx11abiTRUE-cp312-cp312-linux_x86_64.whl
+#
+#   # 4) this package (editable)
+#   pip install -e .
+#
+# torch is pinned to 2.9 because the prebuilt flash-attn 2.8.3 wheels for CUDA 13
+# stop at torch 2.9. triton ships with torch and is used by the KV offload path.
+# =============================================================================
+
+# ---------- model, inference, training ----------
+transformers==5.17.0
+accelerate==1.15.0
+numpy==2.5.2
+pillow==12.3.0
+PyYAML==6.0.3
+pyarrow==25.0.1          # resident-set calibration dump
+
+# ---------- Hugging Face Hub (backbone, released Indexer, GUI-LongDep) ----------
+huggingface_hub[cli,hf_xet]==1.32.0
+
+# ---------- OpenAI-compatible server ----------
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+httpx==0.28.1
+openai                   # client side (examples, agent frameworks)

@@ -1,0 +1,28 @@
+# Server defaults for `python -m sparsegui.serving.server --config configs/serve.yaml`.
+# Every key is a command-line option of the server; command-line options override it.
+
+model: meituan/EvoCUA-8B-20260105
+served_name: EvoCUA-8B-20260105
+host: 127.0.0.1
+port: 8000
+device: cuda:0
+prefill_attn: flash_attention_2
+
+# decoding
+attn: sparse                      # sparse | dense
+indexer: M-Ma/SparseGUI-Indexer/evocua-8b-20260105   # Hub id, released folder or .pt
+resident: null                    # null: the resident set stored with the checkpoint
+budget: 2048                      # routed tokens per layer and decoding query
+decode_backend: flash
+max_new_tokens: 2048
+
+# prefix cache: one preallocated KV slot per live session
+session_slots: 1
+session_capacity: 160000          # prompt + max_new_tokens tokens per slot
+session_ttl: 3600
+prefill_chunk: 8192
+
+# optional CPU+GPU KV offload (sparse only, one GPU)
+kv_offload: false
+offload_cand: 16384               # candidate KV rows per layer prefetched at the first token
+offload_ws_rows: 8192
